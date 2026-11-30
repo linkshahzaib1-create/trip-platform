@@ -13,8 +13,10 @@ public static class DependencyInjection
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         var provider = configuration.GetValue<string>("Database:Provider") ?? "InMemory";
-        var connectionString = configuration.GetConnectionString("DefaultConnection")
-            ?? configuration["DATABASE_URL"];
+        // Prefer hosted DATABASE_URL (Railway/Render/etc.) over local DefaultConnection.
+        var connectionString = configuration["DATABASE_URL"]
+            ?? configuration.GetConnectionString("DefaultConnection");
+
 
         // Railway often injects postgres:// URLs — normalize for Npgsql
         if (!string.IsNullOrWhiteSpace(connectionString) &&

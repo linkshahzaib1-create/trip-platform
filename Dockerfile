@@ -21,6 +21,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 COPY --from=backend /app/publish .
 ENV ASPNETCORE_ENVIRONMENT=Production
-ENV PORT=10000
-EXPOSE 10000
+ENV ASPNETCORE_URLS=http://0.0.0.0:8080
+ENV PORT=8080
+EXPOSE 8080
 ENTRYPOINT ["dotnet", "TripPlatform.API.dll"]

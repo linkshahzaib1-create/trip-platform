@@ -51,27 +51,42 @@ See [database/README.md](database/README.md). Run scripts `001` → `006` in ord
 
 ## Live deployment
 
-Cursor does **not** provide public domains or app hosting. The app is one Docker image (Angular SPA + .NET API).
+**Do not use Railway** (it bills usage). Prefer no-card free hosts below.
 
 **GitHub:** https://github.com/linkshahzaib1-create/trip-platform  
 
-### Recommended: Hostless (no credit card)
+### Free full-stack host (chosen): HostKB Cloud
 
-[Hostless](https://hostless.cloud) free allowance: Docker apps + managed Postgres, no card, no cold starts.
+One Docker image (`Dockerfile`) serves Angular + .NET API. HostKB free managed PostgreSQL is the database. No credit card for the free plan.
 
-1. Sign up with GitHub at [hostless.cloud/auth/register](https://hostless.cloud/auth/register).
-2. Create a project → **New App** → connect `linkshahzaib1-create/trip-platform` (`main`). Hostless builds the root `Dockerfile`.
-3. Set env: `ASPNETCORE_ENVIRONMENT=Production`, `Database__Provider=InMemory` (or add a free Hostless Postgres and set `Database__Provider=PostgreSQL` + `DATABASE_URL`).
-4. Deploy and open `https://<app>.hostless.app/health`.
+| Piece | Free host |
+|-------|-----------|
+| Frontend + backend | HostKB (`Dockerfile`) |
+| Database | HostKB free PostgreSQL (1 GB) |
+| Public URL | HostKB HTTPS app URL |
 
-### Why not Zeabur / Surge / Coolify (without a card)
+Env vars on the HostKB app:
 
-| Option | Fit for this app |
-|--------|------------------|
-| **Surge.sh** | Static sites only — cannot run the .NET API. |
-| **Zeabur** | Shared cluster closed to new projects; free plan manages a **server you already own**. |
-| **Coolify** | Free software, but needs a Linux VPS (usually paid / card-gated). Use [`database/docker-compose.yml`](database/docker-compose.yml) + root `Dockerfile` if you have a server. |
-| **Render** | Works with Docker + Postgres Blueprint ([`render.yaml`](render.yaml)), but new accounts require card verification. |
+- `ASPNETCORE_ENVIRONMENT=Production`
+- `Database__Provider=PostgreSQL`
+- `DATABASE_URL=` *(connection string from Managed Databases)*
+- `PORT=8080`
+
+### Why not the platforms you named
+
+| Option | Verdict |
+|--------|---------|
+| **Zeabur** | Shutting down (shared cluster ends Dec 2026) — skip |
+| **Surge.sh** | Static files only — cannot run .NET API / Postgres |
+| **Coolify** | Needs your own VPS (not free by itself) |
+| **Netlify** | Great for Angular only — API needs a separate host; proxy docs in [`docs/netlify-local.md`](docs/netlify-local.md) |
+| **Railway** | Avoid — usage can cost money |
+| **MonsterASP.NET** | Strong free .NET + Postgres alternative (no card) if HostKB is too small |
+| **Render free** | Possible; free Postgres expires ~30 days; may ask for a card |
+
+### Netlify + local backend (optional split)
+
+Config: [`netlify.toml`](netlify.toml), [`frontend/netlify/functions/api-proxy.js`](frontend/netlify/functions/api-proxy.js), [`docs/netlify-local.md`](docs/netlify-local.md).
 
 ### Product flow (Tripsite-inspired)
 1. Enter origin, dates, budget  

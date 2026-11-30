@@ -17,6 +17,8 @@ function apiBase(): string {
     return '/api/v1';
   }
   const host = window.location.hostname;
+  // Local Angular dev server talks to local API directly.
+  // Netlify (and other hosts) use same-origin /api → Netlify Function proxy.
   if (host === 'localhost' || host === '127.0.0.1') {
     return 'http://localhost:5280/api/v1';
   }

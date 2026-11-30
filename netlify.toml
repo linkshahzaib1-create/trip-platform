@@ -1,0 +1,28 @@
+# Netlify hosts the Angular SPA. API calls go to /api/* and are proxied
+# by frontend/netlify/functions/api-proxy.js to BACKEND_BASE_URL (your
+# local .NET API exposed via Cloudflare Tunnel / ngrok / similar).
+
+[build]
+  base = "frontend"
+  command = "npm ci && npm run build"
+  publish = "dist/trip-platform/browser"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Required site env (set in Netlify UI or CLI — do not commit secrets):
+#   BACKEND_BASE_URL=https://your-public-tunnel-host
+
+# Proxy API to serverless function → local/public backend
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api-proxy/:splat"
+  status = 200
+  force = true
+
+# Angular SPA client-side routes
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

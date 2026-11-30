@@ -1,8 +1,2 @@
-[build]
-builder = "DOCKERFILE"
-dockerfilePath = "Dockerfile"
-
-[deploy]
-healthcheckPath = "/health"
-healthcheckTimeout = 300
-restartPolicyType = "ON_FAILURE"
+# Deprecated: do not deploy on Railway (paid usage).
+# Free hosting: HostKB / MonsterASP / Netlify — see README.
